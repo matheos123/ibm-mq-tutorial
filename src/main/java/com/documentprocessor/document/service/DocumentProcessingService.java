@@ -22,7 +22,7 @@ import java.util.UUID;
 /**
  * Validates document types and simulates document processing.
  * idempotent duplicate protection, and audit history logging in PostgreSQL.
- * Publishes completion events to DOCUMENT.SUCCESS.QUEUE
+ * Publishes completion even ts to DOCUMENT.SUCCESS.QUEUE
  */
 @Service
 public class DocumentProcessingService {

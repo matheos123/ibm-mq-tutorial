@@ -22,8 +22,8 @@ public class DocumentResponse {
     }
 
     public DocumentResponse(UUID id, String fileName, String documentType,
-                            String description, String status,
-                            LocalDateTime createdAt, LocalDateTime updatedAt) {
+            String description, String status,
+            LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.fileName = fileName;
         this.documentType = documentType;
@@ -50,8 +50,7 @@ public class DocumentResponse {
                 document.getDescription(),
                 document.getStatus(),
                 document.getCreatedAt(),
-                document.getUpdatedAt()
-        );
+                document.getUpdatedAt());
     }
 
     public UUID getId() {

@@ -9,12 +9,11 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Audit log entity recording message tracking, lifecycle state changes,
- * retry attempts, and error details for document processing operations.
+ * Audit log entity recording message tracking, lifecycle transitions,
+ * retry attempts, and error details for user action requests.
  */
 @Entity
 @Table(name = "processing_logs")
@@ -25,8 +24,8 @@ public class ProcessingLog {
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
 
-    @Column(name = "document_id", nullable = false)
-    private UUID documentId;
+    @Column(name = "action_request_id", nullable = false)
+    private UUID actionRequestId;
 
     @Column(name = "message_id")
     private String messageId;
@@ -34,7 +33,7 @@ public class ProcessingLog {
     @Column(name = "correlation_id")
     private String correlationId;
 
-    @Column(name = "status", nullable = false)
+    @Column(name = "status", nullable = false, length = 50)
     private String status;
 
     @Column(name = "retry_count", nullable = false)
@@ -49,9 +48,9 @@ public class ProcessingLog {
     public ProcessingLog() {
     }
 
-    public ProcessingLog(UUID documentId, String messageId, String correlationId,
+    public ProcessingLog(UUID actionRequestId, String messageId, String correlationId,
                          String status, Integer retryCount, String errorMessage) {
-        this.documentId = documentId;
+        this.actionRequestId = actionRequestId;
         this.messageId = messageId;
         this.correlationId = correlationId;
         this.status = status;
@@ -77,12 +76,12 @@ public class ProcessingLog {
         this.id = id;
     }
 
-    public UUID getDocumentId() {
-        return documentId;
+    public UUID getActionRequestId() {
+        return actionRequestId;
     }
 
-    public void setDocumentId(UUID documentId) {
-        this.documentId = documentId;
+    public void setActionRequestId(UUID actionRequestId) {
+        this.actionRequestId = actionRequestId;
     }
 
     public String getMessageId() {
@@ -131,31 +130,5 @@ public class ProcessingLog {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ProcessingLog that = (ProcessingLog) o;
-        return Objects.equals(id, that.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
-    }
-
-    @Override
-    public String toString() {
-        return "ProcessingLog{" +
-                "id=" + id +
-                ", documentId=" + documentId +
-                ", messageId='" + messageId + '\'' +
-                ", correlationId='" + correlationId + '\'' +
-                ", status='" + status + '\'' +
-                ", retryCount=" + retryCount +
-                ", createdAt=" + createdAt +
-                '}';
     }
 }

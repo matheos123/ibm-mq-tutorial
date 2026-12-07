@@ -53,3 +53,10 @@ On macOS/Linux/Git Bash, the equivalent commands are:
 ./mvnw -pl producer-service spring-boot:run
 ```
 
+
+```sh
+GET /api/actions/{id}
+GET /api/actions/event/{eventId}
+GET /api/actions/user/{userId}
+GET /api/actions/{id}/logs
+```

@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -56,6 +57,21 @@ public class GlobalExceptionHandler {
         String message = String.format("Invalid parameter '%s' with value '%s'", ex.getName(), ex.getValue());
         Map<String, Object> body = buildErrorResponse(HttpStatus.BAD_REQUEST, "Bad Request", message);
 
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    /**
+     * Handle malformed JSON or invalid enum values in request bodies.
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, Object>> handleUnreadableMessage(HttpMessageNotReadableException ex) {
+        log.warn("Malformed JSON or invalid payload value: {}", ex.getMessage());
+
+        Map<String, Object> body = buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                "Bad Request",
+                "Malformed JSON payload or unsupported field value"
+        );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
